@@ -1,0 +1,27 @@
+{
+  "skill_name": "meta-skill-maintenance",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Audit all skills in the ecosystem for frontmatter compliance and missing references.",
+      "expected_output": "The agent runs the ecosystem linter, identifies any non-compliant keys or broken paths, and outputs a clean audit report.",
+      "files": [],
+      "expectations": [
+        "Executes tools/lint_ecosystem.py or equivalent checks",
+        "Reports per-skill status with errors and warnings",
+        "Checks for acyclic reads_from dependencies"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Scaffold a new skill following the Antigravity framework standards and sync shared references.",
+      "expected_output": "Creates a new skill directory with compliant frontmatter, body sections under 500 lines, references, and evals.",
+      "files": [],
+      "expectations": [
+        "Frontmatter contains only allowed keys and required metadata",
+        "References index matches actual files on disk",
+        "Runs sync_shared to copy shared contracts"
+      ]
+    }
+  ]
+}

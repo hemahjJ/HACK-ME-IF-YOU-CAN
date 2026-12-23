@@ -1,0 +1,13 @@
+.agent/context/
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite3
+__pycache__/
+*.py[cod]
+.pytest_cache/
+apps/api/.venv/
+apps/web/node_modules/
+apps/web/.next/
+apps/web/out/

@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: hmiyc
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-devpassword}
+      POSTGRES_DB: hackme
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: ../../apps/api
+    environment:
+      APP_ENV: development
+      DATABASE_URL: postgresql+psycopg://hmiyc:${POSTGRES_PASSWORD:-devpassword}@postgres:5432/hackme
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-only-insecure-secret-change-me}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+
+  lab-controller:
+    build: ../../apps/lab-controller
+    environment:
+      LAB_CONTROLLER_SECRET: ${LAB_CONTROLLER_SECRET:-dev-only-controller-secret-change-me}
+    ports:
+      - "127.0.0.1:8010:8010"
+
+volumes:
+  pgdata:

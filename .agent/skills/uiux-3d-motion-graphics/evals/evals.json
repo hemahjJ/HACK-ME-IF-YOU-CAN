@@ -1,0 +1,40 @@
+{
+  "skill_name": "uiux-3d-motion-graphics",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add a 3D product viewer to the landing page hero with orbit controls, using our existing product.glb model.",
+      "expected_output": "The agent sets up a React Three Fiber Canvas with dpr capped at [1,2], loads the glTF via drei's useGLTF, wraps the Canvas in a dynamic import with ssr disabled, and disposes geometries/materials on unmount.",
+      "files": [],
+      "expectations": [
+        "Canvas pixel ratio is capped (dpr={[1,2]}) rather than left at device default",
+        "3D bundle is loaded via dynamic import / React.lazy, not in the main bundle",
+        "Geometry/material/texture disposal is implemented on unmount",
+        "Draw call / triangle / frame time numbers are recorded before and after in the handoff"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Build a scroll-driven cinematic sequence for our story page that pins a section and crossfades three panels as the user scrolls.",
+      "expected_output": "The agent chooses GSAP + ScrollTrigger (not a full 3D engine) since no 3D depth is required, wraps the timeline in gsap.context with revert() cleanup, and includes a prefers-reduced-motion branch that jumps to the end state instead of animating.",
+      "files": [],
+      "expectations": [
+        "Minimum-fidelity tool (GSAP, not R3F) is chosen and justified in the handoff",
+        "gsap.context()/ctx.revert() cleanup pattern is used to avoid leaking ScrollTriggers",
+        "A prefers-reduced-motion: reduce fallback is implemented",
+        "Animated properties are transform/opacity, not layout-triggering properties"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The designer gave us an After Effects success-checkmark animation for the checkout flow. Add it without building a custom SVG animation.",
+      "expected_output": "The agent imports the exported Lottie JSON via lottie-react instead of hand-rolling a custom animation, lazy-loads the JSON, and disables autoplay (or jumps to the end frame) when prefers-reduced-motion is set.",
+      "files": [],
+      "expectations": [
+        "Lottie (lottie-react) is used rather than building a new animation from scratch",
+        "The Lottie JSON is lazy-loaded rather than inlined into the main bundle",
+        "prefers-reduced-motion is respected (no autoplay, or static end-frame shown)"
+      ]
+    }
+  ]
+}

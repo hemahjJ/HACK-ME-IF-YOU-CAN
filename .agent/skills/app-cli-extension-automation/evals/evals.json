@@ -1,0 +1,27 @@
+{
+  "skill_name": "app-cli-extension-automation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build a Node CLI tool using Commander with subcommands 'convert' and 'validate', supporting a --json flag and proper exit codes.",
+      "expected_output": "The CLI is scaffolded with clear argument parsing, options, help text, exit code handling, and passes unit tests.",
+      "files": [],
+      "expectations": [
+        "CLI uses a standard parser (commander/click/etc) with subcommands",
+        "Implements --json and --help options",
+        "Exits with code 0 on success and non-zero on failure"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Create a Chrome Manifest V3 browser extension that highlights text on the active page and saves history to chrome.storage.local.",
+      "expected_output": "A complete MV3 extension directory with manifest.json, background service worker, content script, and popup UI using activeTab permission.",
+      "files": [],
+      "expectations": [
+        "manifest.json adheres to Manifest V3 specification",
+        "Uses minimal permissions (activeTab, storage)",
+        "Implements service worker and content script with message passing"
+      ]
+    }
+  ]
+}
